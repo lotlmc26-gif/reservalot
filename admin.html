@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102d3a"><title>Gestão | Laboratório de Ondas e Termodinâmica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><img class="brand-logo" src="logo.png" alt="Logo do Laboratório de Ondas e Termodinâmica"><span><b>Laboratório de Ondas e Termodinâmica</b><small>Painel do gestor</small></span></a>
+  <a class="admin-link" href="index.html">← Agenda pública</a>
+</header>
+<main class="shell admin-shell">
+  <section class="admin-intro"><div><p class="eyebrow">ÁREA RESTRITA · GESTÃO</p><h1>Painel de controle</h1><p class="muted">Acompanhe as solicitações e configure o funcionamento do laboratório.</p></div><div class="admin-orbit" aria-hidden="true">LOT<span>•</span></div></section>
+
+  <section id="loginPanel" class="panel login-panel">
+    <div class="panel-title"><div><p class="eyebrow">ACESSO ADMINISTRATIVO</p><h2>Entrar no painel</h2><p class="muted">Utilize a conta autorizada no Firebase Authentication.</p></div><div class="lock-mark">⌑</div></div>
+    <div class="two-col"><label>E-mail<input id="adminEmail" type="email" autocomplete="username" placeholder="E-mail do gestor" required></label><label>Senha<input id="adminPassword" type="password" autocomplete="current-password" placeholder="Senha cadastrada no Firebase" required></label></div>
+    <button class="primary" id="loginButton" type="button">Entrar no painel <span>→</span></button>
+    <p id="loginMessage" class="form-message" role="status"></p>
+  </section>
+
+  <div id="adminContent" class="hidden">
+    <div class="admin-toolbar"><span class="secure-label"><i></i> Sessão administrativa</span><button class="secondary" id="logoutButton" type="button">Sair do painel</button></div>
+    <div class="tabs"><button class="tab active" data-tab="requests">Solicitações <span id="pendingCount" class="count-pill">0</span></button><button class="tab" data-tab="availability">Horários semanais</button><button class="tab" data-tab="blocks">Bloqueios</button></div>
+    <section id="requestsPanel" class="panel"><div class="panel-title"><div><p class="eyebrow">ENTRADAS</p><h2>Solicitações recebidas</h2><p class="muted">Analise os pedidos e atualize o status de cada reserva.</p></div><select id="statusFilter"><option value="all">Todas as solicitações</option><option value="pending">Pendentes</option><option value="approved">Aprovadas</option><option value="rejected">Rejeitadas</option><option value="cancelled">Canceladas</option></select></div><div id="requestList"></div></section>
+    <section id="availabilityPanel" class="panel hidden"><div class="panel-title"><div><p class="eyebrow">ROTINA DO LABORATÓRIO</p><h2>Horários disponíveis</h2><p class="muted">Defina um ou mais intervalos para cada dia da semana.</p></div></div><div id="hoursEditor"></div><div class="panel-footer"><p class="muted">As alterações passam a valer para novas solicitações.</p><button class="primary" id="saveHours">Salvar disponibilidade</button></div></section>
+    <section id="blocksPanel" class="panel hidden"><div class="panel-title"><div><p class="eyebrow">EXCEÇÕES DE AGENDA</p><h2>Bloquear período</h2><p class="muted">Cadastre períodos de manutenção, feriados ou atividades internas.</p></div></div><form id="blockForm" class="block-form"><label>Data<input id="bDate" type="date" required></label><label>Início<input id="bStart" type="time" required></label><label>Término<input id="bEnd" type="time" required></label><label>Motivo do bloqueio<input id="bReason" maxlength="140" placeholder="Ex.: manutenção de equipamento" required></label><button class="primary">Adicionar bloqueio</button></form><div id="blockList"></div></section>
+  </div>
+  <p class="footnote">O painel e os dados completos das solicitações são restritos à conta administrativa autorizada.</p>
+</main>
+<script type="module" src="admin.js"></script>
+</body></html>

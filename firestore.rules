@@ -1,0 +1,99 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'lotlmc26@gmail.com';
+    }
+
+    function validRequestDocument(id) {
+      let req = getAfter(/databases/$(database)/documents/solicitacoes/$(id)).data;
+      return req.status == 'pending'
+        && req.date == request.resource.data.date
+        && req.start == request.resource.data.start
+        && req.end == request.resource.data.end
+        && request.resource.data.keys().hasOnly(['date', 'start', 'end', 'status'])
+        && request.resource.data.status == 'pending';
+    }
+
+    function validPendingOccupancy(date, item) {
+      let req = getAfter(/databases/$(database)/documents/solicitacoes/$(item.id)).data;
+      return item.keys().hasOnly(['id', 'start', 'end', 'status'])
+        && item.status == 'pending'
+        && req.status == 'pending'
+        && req.date == date
+        && req.start == item.start
+        && req.end == item.end;
+    }
+
+    // Dados pessoais: qualquer visitante pode criar uma solicitação,
+    // mas somente o gestor pode consultar ou alterar os registros.
+    match /solicitacoes/{id} {
+      allow create: if request.resource.data.keys().hasOnly([
+          'date', 'start', 'end', 'name', 'email', 'role', 'purpose', 'status', 'createdAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'date', 'start', 'end', 'name', 'email', 'role', 'purpose', 'status', 'createdAt'
+        ])
+        && request.resource.data.status == 'pending'
+        && request.resource.data.date is string
+        && request.resource.data.date.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && request.resource.data.start is string
+        && request.resource.data.start.matches('^([01]\\d|2[0-3]):[0-5]\\d$')
+        && request.resource.data.end is string
+        && request.resource.data.end.matches('^([01]\\d|2[0-3]):[0-5]\\d$')
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 120
+        && request.resource.data.email is string
+        && request.resource.data.email.size() > 3
+        && request.resource.data.email.size() <= 160
+        && request.resource.data.role is string
+        && request.resource.data.role.size() <= 100
+        && request.resource.data.purpose is string
+        && request.resource.data.purpose.size() > 0
+        && request.resource.data.purpose.size() <= 1000
+        && request.resource.data.createdAt is string;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Agenda pública sem nome, e-mail ou finalidade da solicitação.
+    match /agenda_publica/{id} {
+      allow read: if true;
+      allow create: if isAdmin() || validRequestDocument(id);
+      allow update, delete: if isAdmin();
+    }
+
+    // Horários de funcionamento: consulta pública e edição pelo gestor.
+    match /disponibilidade/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Motivos dos bloqueios não são expostos na agenda pública.
+    match /bloqueios/{id} {
+      allow read, write: if isAdmin();
+    }
+
+    // A ocupação pública contém apenas identificadores, horários e status.
+    // O visitante só pode acrescentar um item pendente vinculado à solicitação
+    // criada na mesma transação, preservando todos os itens anteriores.
+    match /ocupacao_dias/{date} {
+      allow read: if true;
+      allow create: if isAdmin() || (
+        request.resource.data.keys().hasOnly(['items'])
+        && request.resource.data.items is list
+        && request.resource.data.items.size() == 1
+        && validPendingOccupancy(date, request.resource.data.items[0])
+      );
+      allow update: if isAdmin() || (
+        request.resource.data.keys().hasOnly(['items'])
+        && request.resource.data.items is list
+        && request.resource.data.items.size() == resource.data.items.size() + 1
+        && request.resource.data.items.hasAll(resource.data.items)
+        && validPendingOccupancy(date, request.resource.data.items[0])
+      );
+      allow delete: if isAdmin();
+    }
+  }
+}
