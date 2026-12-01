@@ -39,7 +39,7 @@ body {
   display:flex;
   gap:13px;
   align-items:center;
-  color:#fff;
+  color: var(--deep);
   text-decoration:none;
   min-width:0
 }
@@ -59,7 +59,7 @@ body {
 }
 .brand small {
   font-size:11px;
-  color:#a9c4c5;
+  color: var(--muted);
   margin-top:4px
 }
 .admin-link {
