@@ -63,14 +63,14 @@ body {
   margin-top:4px
 }
 .admin-link {
-  color:#bce8e3;
+  color: var(--deep2);
   text-decoration:none;
   font-size:12px;
   font-weight:700;
   white-space:nowrap
 }
 .admin-link:hover {
-  color:#fff
+  color: var(--teal);
 }
 .shell {
   max-width:1180px;
