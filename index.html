@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#29283f">
+  <meta name="description" content="Agenda de utilização do Laboratório de Ondas e Termodinâmica.">
+  <title>Reservas | Laboratório de Ondas e Termodinâmica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <img class="brand-logo" src="logo.png" alt="Logo do Laboratório de Ondas e Termodinâmica">
+    <span><b>Laboratório de Ondas e Termodinâmica</b><small>Sistema de reservas</small></span>
+  </a>
+  <a class="admin-link" href="admin.html">Acesso do gestor <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="pulse"></span> AGENDA DE UTILIZAÇÃO</p>
+      <h1>Organize o uso do<br><em>espaço experimental.</em></h1>
+      <p class="hero-text">Consulte a agenda, escolha um período livre e envie sua solicitação de reserva.</p>
+      <button class="primary" id="newRequest"><span>＋</span> Solicitar reserva</button>
+    </div>
+    <div class="hero-art thermal-art" aria-hidden="true">
+      <div class="thermal-grid"></div>
+      <div class="thermal-contour contour-one"></div>
+      <div class="thermal-contour contour-two"></div>
+      <div class="thermal-contour contour-three"></div>
+      <div class="thermal-core"><span>ΔT</span></div>
+      <div class="thermal-marker marker-one"></div>
+      <div class="thermal-marker marker-two"></div>
+      <div class="art-label">ONDAS <b>·</b> CALOR <b>·</b> TERMODINÂMICA</div>
+    </div>
+  </section>
+
+  <section class="calendar-card">
+    <div class="calendar-head">
+      <div><p class="eyebrow">CONSULTA DE DISPONIBILIDADE</p><h2 id="periodTitle">Agenda</h2><p class="muted" id="viewHint">Visualização mensal</p></div>
+      <div class="calendar-actions">
+        <div class="segmented"><button data-view="month" class="active">Mês</button><button data-view="week">Semana</button></div>
+        <button class="icon-btn" id="prev" aria-label="Período anterior">‹</button>
+        <button class="icon-btn today-btn" id="today">Hoje</button>
+        <button class="icon-btn" id="next" aria-label="Próximo período">›</button>
+      </div>
+    </div>
+    <div id="calendar" class="calendar"><div class="loading">Carregando agenda...</div></div>
+    <div class="legend">
+      <span><i class="dot free"></i>Disponível</span>
+      <span><i class="dot pending"></i>Em análise</span>
+      <span><i class="dot approved"></i>Reservado</span>
+      <span><i class="dot blocked"></i>Indisponível</span>
+    </div>
+  </section>
+
+  <section class="bottom-strip">
+    <div class="strip-icon">i</div>
+    <div><b>Como funciona a reserva?</b><p>O envio do formulário registra uma solicitação. A reserva só estará confirmada após a aprovação do gestor.</p></div>
+  </section>
+  <p class="footnote">Sistema de reservas do Laboratório de Ondas e Termodinâmica.</p>
+</main>
+
+<dialog id="requestDialog">
+  <form id="requestForm" class="dialog-form">
+    <div class="dialog-head"><div><p class="eyebrow">NOVA SOLICITAÇÃO</p><h2>Solicitar utilização</h2><p class="muted">Preencha os dados para encaminhar seu pedido.</p></div><button type="button" class="close" data-close aria-label="Fechar">×</button></div>
+    <label>Data desejada<input type="date" id="rDate" required></label>
+    <div class="two-col"><label>Horário de início<input type="time" id="rStart" required></label><label>Horário de término<input type="time" id="rEnd" required></label></div>
+    <label>Nome completo<input id="rName" maxlength="120" required placeholder="Seu nome"></label>
+    <div class="two-col"><label>E-mail para contato<input id="rEmail" type="email" maxlength="160" required placeholder="nome@exemplo.com"></label><label>Vínculo institucional<input id="rRole" maxlength="100" placeholder="Ex.: estudante, docente"></label></div>
+    <label>Atividade a ser realizada<textarea id="rPurpose" rows="3" maxlength="1000" required placeholder="Descreva brevemente a atividade e os equipamentos que pretende utilizar"></textarea></label>
+    <p class="form-message" id="formMessage" role="status"></p>
+    <div class="dialog-actions"><button type="button" class="secondary" data-close>Voltar</button><button class="primary" type="submit">Enviar solicitação <span>→</span></button></div>
+  </form>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+LOT — Sistema de reservas
+=========================
+
+ARQUIVOS
+- index.html: agenda pública
+- admin.html: painel administrativo
+- style.css: identidade visual própria do LOT
+- app.js: agenda pública e envio de aviso de nova solicitação
+- admin.js: painel, decisões e envio de e-mails de aprovação/rejeição/cancelamento
+- Code.gs: Apps Script responsável pelos e-mails
+
+INSTALAÇÃO
+1. Faça uma cópia dos arquivos atuais antes de substituir.
+2. Substitua os seis arquivos acima no repositório do LOT.
+3. Mantenha firebase.js e logo.png que já existem no projeto.
+4. No app.js e no admin.js, localize EMAIL_SCRIPT_URL e substitua
+   COLE_AQUI_A_URL_DO_APPS_SCRIPT pela URL /exec da implantação do Apps Script.
+   Use exatamente a mesma URL nos dois arquivos.
+5. No Apps Script, substitua o conteúdo atual pelo Code.gs deste pacote.
+6. Implante como Aplicativo da Web e use a URL /exec gerada na etapa 4.
+7. Teste uma solicitação nova e depois aprove/rejeite/cancele pelo painel.
+
+IMPORTANTE SOBRE O ENVIO DE E-MAIL
+O Firestore é atualizado antes do envio do aviso. Assim, uma falha no e-mail não
+apaga nem desfaz a solicitação/reserva. O navegador usa mode no-cors, portanto
+não consegue ler a resposta do Apps Script para confirmar a entrega; confira
+a caixa de entrada e o histórico de execuções do Apps Script durante os testes.
+
+O Apps Script mantém a chave de idempotência para evitar o envio duplicado do
+mesmo aviso para o mesmo pedido/status.
+
+CONFIGURAÇÕES PRESERVADAS
+- Projeto Firebase e firebase.js existentes.
+- Coleções: solicitacoes, ocupacao_dias, agenda_publica, bloqueios e
+  disponibilidade/semana.
+- Conta administrativa: lotlmc26@gmail.com.
+- Horários padrão: segunda a sábado, 07:00–12:00 e 13:00–22:00.
+
+A URL do Apps Script não foi incluída porque não constava nos arquivos recebidos.
