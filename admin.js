@@ -5,11 +5,11 @@ const defaultHours={1:[['07:00','12:00'],['13:00','22:00']],2:[['07:00','12:00']
 const ADMIN_EMAIL='lotlmc26@gmail.com';
 
 // Utilize a mesma implantação do Apps Script configurada em app.js.
-const EMAIL_SCRIPT_URL = 'COLE_AQUI_A_URL_DO_APPS_SCRIPT';
+const EMAIL_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw4zzzL1aKbetOf8gHOx5U7EqNEEicLuRma6U3bQhiOYUDvol4DOWx2vpA3geatFlPphg/exec';
 const EMAIL_API_TOKEN = 'LOT-2026-EMAIL-RESERVAS-9f7c2a81d4e6b0c3a5f8192d7e4b6c0a';
 
 async function enviarEmailDecisao(dados) {
- if (!EMAIL_SCRIPT_URL || EMAIL_SCRIPT_URL.includes('COLE_AQUI')) {
+ if (!EMAIL_SCRIPT_URL || EMAIL_SCRIPT_URL.includes('https://script.google.com/macros/s/AKfycbw4zzzL1aKbetOf8gHOx5U7EqNEEicLuRma6U3bQhiOYUDvol4DOWx2vpA3geatFlPphg/exec')) {
   console.warn('E-mail do LOT não configurado: informe a URL /exec do Apps Script.');
   return;
  }
