@@ -5,10 +5,10 @@ const EMAIL_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw4zzzL1aKbetO
 const EMAIL_API_TOKEN = 'LOT-2026-EMAIL-RESERVAS-9f7c2a81d4e6b0c3a5f8192d7e4b6c0a';
 
 async function enviarEmail(dados) {
-  if (!EMAIL_SCRIPT_URL || EMAIL_SCRIPT_URL.includes('https://script.google.com/macros/s/AKfycbw4zzzL1aKbetOf8gHOx5U7EqNEEicLuRma6U3bQhiOYUDvol4DOWx2vpA3geatFlPphg/exec')) {
-    console.warn('E-mail do LOT não configurado: informe a URL /exec do Apps Script.');
-    return;
-  }
+  if (!EMAIL_SCRIPT_URL) {
+  console.warn('URL do Apps Script não configurada.');
+  return;
+}
   try {
     await fetch(EMAIL_SCRIPT_URL, {
       method: 'POST',
