@@ -22,12 +22,13 @@ import {
 
 // COLOQUE AQUI AS CREDENCIAIS DO PROJETO LOT
 const firebaseConfig = {
-  apiKey: 'SUA_API_KEY',
-  authDomain: 'SEU_PROJETO.firebaseapp.com',
-  projectId: 'SEU_PROJECT_ID',
-  storageBucket: 'SEU_PROJETO.firebasestorage.app',
-  messagingSenderId: 'SEU_SENDER_ID',
-  appId: 'SEU_APP_ID'
+  apiKey: "AIzaSyD66v0Dxe6C8CyMWywWee2Ie0v-BSXnb9k",
+  authDomain: "reserva-ondas.firebaseapp.com",
+  projectId: "reserva-ondas",
+  storageBucket: "reserva-ondas.firebasestorage.app",
+  messagingSenderId: "927959243495",
+  appId: "1:927959243495:web:f990427d6cb97898d7a042",
+  measurementId: "G-4RVQ9CZTR7"
 };
 
 const app = initializeApp(firebaseConfig);
