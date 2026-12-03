@@ -4,25 +4,30 @@ const days=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 const defaultHours={1:[['07:00','12:00'],['13:00','22:00']],2:[['07:00','12:00'],['13:00','22:00']],3:[['07:00','12:00'],['13:00','22:00']],4:[['07:00','12:00'],['13:00','22:00']],5:[['07:00','12:00'],['13:00','22:00']],6:[['07:00','12:00'],['13:00','22:00']]};
 const ADMIN_EMAIL='lotlmc26@gmail.com';
 
-// Utilize a mesma implantação do Apps Script configurada em app.js.
 const EMAIL_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw4zzzL1aKbetOf8gHOx5U7EqNEEicLuRma6U3bQhiOYUDvol4DOWx2vpA3geatFlPphg/exec';
+
 const EMAIL_API_TOKEN = 'LOT-2026-EMAIL-RESERVAS-9f7c2a81d4e6b0c3a5f8192d7e4b6c0a';
 
 async function enviarEmailDecisao(dados) {
-  if (!EMAIL_SCRIPT_URL) {
-  console.warn('URL do Apps Script não configurada.');
-  return;
-}
- try {
-  await fetch(EMAIL_SCRIPT_URL, {
-   method:'POST',
-   mode:'no-cors',
-   headers:{'Content-Type':'text/plain;charset=utf-8'},
-   body:JSON.stringify({...dados,token:EMAIL_API_TOKEN})
-  });
- } catch(e) {
-  console.error('Não foi possível encaminhar o e-mail de decisão do LOT:',e);
- }
+  console.log('Enviando decisão ao Apps Script:', dados);
+
+  try {
+    await fetch(EMAIL_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8'
+      },
+      body: JSON.stringify({
+        ...dados,
+        token: EMAIL_API_TOKEN
+      })
+    });
+
+    console.log('Requisição de decisão encaminhada.');
+  } catch (e) {
+    console.error('Erro ao encaminhar e-mail:', e);
+  }
 }
 const $=id=>document.getElementById(id);let state={requests:[],hours:defaultHours,blocks:[]};
 function mins(t){const [h,m]=t.split(':').map(Number);return h*60+m}
